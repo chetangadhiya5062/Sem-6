@@ -1,0 +1,23 @@
+#define echoPin2
+#define trigPin3
+
+long duration
+int distance
+void setup(){
+pinMode(trigPin,OUTPUT);
+pinMode(echoPin, INPUT);
+Serial.begin(9600);
+Serial.println("Ultrasonic Sensor HC-SR04 Test");
+serial.println("with Arduino UNO R3");
+}
+
+void loop(){
+degitalWrite(trigPin,LOW);
+delayMicroseconds(2);
+
+digitalWrite(trigPin, High);
+delayMicroseconds(10);
+digitalWrite(trigPin, LOW);
+
+duration = pluseIn(echoPin, H
+}

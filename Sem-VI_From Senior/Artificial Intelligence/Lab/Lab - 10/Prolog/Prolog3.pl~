@@ -1,0 +1,11 @@
+studies(raj,cse).
+studies(raj,ce).
+studies(sachin,ece).
+studies(john,me).
+studies(marry, ce).
+teaches(neetu,cse).
+teaches(raju,cse).
+teaches(cheery,ce).
+teaches(ram,me).
+teaches(rahul,ece).
+professor(X,Y) :- teaches(X,B),studies(Y,B).

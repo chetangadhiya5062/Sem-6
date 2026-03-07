@@ -1,0 +1,128 @@
+Time-Window Based Anomaly Detection in Public Transport Demand
+
+
+Problem Description
+
+You are given passenger demand data for multiple bus routes collected at 5-minute intervals over multiple days.
+
+Each record contains:
+
+route_id – Unique identifier for a bus route
+
+timestamp – Date and time of observation
+
+passenger_count – Number of passengers observed
+
+Tasks
+
+Data Generation
+
+Generate synthetic data for:
+
+10 bus routes
+
+7 consecutive days
+
+5-minute time intervals (288 records per day per route)
+
+Feature Engineering
+
+Extract the following features from the timestamp:
+
+date
+
+time_of_day
+
+Baseline Demand Estimation
+
+For each route and time-of-day, compute a baseline demand using historical values from previous days only.
+
+The baseline should include:
+
+Mean passenger count
+
+Standard deviation
+
+Z-score Computation
+
+Compute the Z-score for each observation using:
+
+
+where:
+
+𝑥
+x is the observed passenger count
+
+𝜇
+μ is the baseline mean
+
+𝜎
+σ is the baseline standard deviation
+
+Anomaly Detection
+
+Flag an observation as an anomaly if:
+
+Z-score > 2.5
+
+AND passenger count is greater than the 75th percentile of that route
+
+Final Output
+
+Create a final DataFrame containing:
+
+route_id
+
+timestamp
+
+passenger_count
+
+baseline_mean
+
+baseline_std
+
+z_score
+
+anomaly_flag
+
+Constraints (Important)
+
+❌ Do NOT use row-wise loops (iterrows(), itertuples())
+
+❌ Do NOT use explicit Python for loops for computation
+
+ Use only vectorized operations
+
+Mandatory use of:
+
+groupby()
+
+transform()
+
+expanding() or rolling()
+
+NumPy mathematical operations
+
+Expected Learning Outcomes
+
+By completing this assignment, students will be able to:
+
+Perform advanced time-series feature engineering
+
+Apply statistical anomaly detection techniques
+
+Write efficient, scalable Pandas code
+
+Understand real-world public transport demand patterns
+
+Prepare data pipelines suitable for Big Data platforms like Databricks
+
+Bonus Tasks (Optional)
+
+Modify the baseline to consider only the last K days
+
+Re-implement the solution using PySpark DataFrames
+
+Visualize detected anomalies using Databricks plotting tools
+
+Compare statistical anomaly detection with a machine learning approach
